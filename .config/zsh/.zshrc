@@ -40,6 +40,11 @@ bindkey -v
 # set 1ms timeout for Esc press so we can switch
 # between vi "normal" and "command" modes faster
 export KEYTIMEOUT=1
+export ESCDELAY=10
+
+# Bind ctrl-p/n to next/previous command
+bindkey '^P' up-line-or-history
+bindkey '^N' down-line-or-history
 
 # Use vim keys in tab complete menu (2nd tab press):
 bindkey -M menuselect 'h' vi-backward-char
@@ -240,12 +245,12 @@ if [ ! -z $FZF_LUA_CLI ]; then
         if [[ "$3" == "cd" ]]; then
             eval "${1}() {
                 local res; res=\"\$(FzfLua ${2})\" && __zoxide_cd \"\${res}\"
-                zle accept-line;
+                zle reset-prompt;
             }"
         elif [[ "$3" == "nil" ]]; then
             eval "${1}() {
                 FzfLua ${2};
-                zle accept-line;
+                zle reset-prompt;
             }"
         else
             eval "${1}() {
@@ -277,7 +282,7 @@ if [ ! -z $FZF_LUA_CLI ]; then
     done
     # relcaim ctrl-s|ctrl-q in the shell
     unsetopt flowcontrol
-    fzf_widgets=(t files p files h oldfiles_cwd o oldfiles f live_grep k zoxide s serverlist)
+    fzf_widgets=(t files o oldfiles_cwd f live_grep k zoxide s serverlist)
     for key cmd in "${(@kv)fzf_widgets}"; do
         local wn="_fzf_${cmd}"
         local wt=""
@@ -304,12 +309,11 @@ fi
 # The above doesn't work, instead copy the file as `_totp` to:
 # `/usr/share/zsh/functions/Completion/Zsh/_totp`
 
-# Don't use an yplugins for root
-if [ "$EUID" -ne 0 ]; then
-
-    if command -v hermes > /dev/null 2>&1; then
-        eval "$(hermes completion zsh)"
-    fi
+if [ "$EUID" -eq 0 ]; then
+    # Don't load plugins for root and remove linuxbrew zsh paths
+    # from fpath or compaudit will complain about their permissions
+    fpath=(${fpath:#/home/linuxbrew/*})
+else
 
     # https://github.com/atuinsh/atuin
     if command -v atuin > /dev/null 2>&1; then

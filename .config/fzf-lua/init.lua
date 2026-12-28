@@ -77,7 +77,7 @@ FzfLua.utils.confirm = function() return 1 end
 
 FzfLua.oldfiles_cwd = function(opts)
   return FzfLua.oldfiles(vim.tbl_extend("force",
-    { cwd_only = true, cwd_header = true }, opts))
+    { cwd_only = true, cwd_header = false }, opts))
 end
 
 local yadm_opts = {

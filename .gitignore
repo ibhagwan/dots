@@ -6,3 +6,10 @@
 /fncs.sh
 /install.sh
 /install_root.sh
+
+# Ignore Python bytecode directories
+__pycache__/
+
+# Ignore standalone compiled bytecode files
+*.py[cod]
+*$py.class

@@ -1,0 +1,205 @@
+# Herdr configuration
+# Converted from ~/.config/tmux/tmux.conf for Herdr 0.9.5.
+#
+# Herdr defaults are intentionally left unset unless a setting was explicitly
+# requested or a commented alternative is useful later.
+#
+# Validate: herdr config check
+# Reload a running server: herdr server reload-config
+onboarding = false
+
+[terminal]
+# These Herdr defaults already match the relevant tmux behavior:
+# - default_shell = "" uses $SHELL, then /bin/sh.
+# - shell_mode = "auto" uses non-login shells on Linux.
+# - new_cwd = "follow" inherits the source pane/workspace directory.
+# default_shell = ""
+# shell_mode = "auto"
+# new_cwd = "follow"
+
+[theme]
+# Keep Herdr's default Catppuccin theme. Uncomment to make the choice explicit,
+# or replace it with another built-in theme after trying them in Settings.
+auto_switch = false
+name = "catppuccin"
+
+[theme.custom]
+# Darker active space / focused agent row + sidebar separators
+active_row_bg = "#11111b"   # catppuccin "crust" - darkest in the palette
+surface_dim = "#11111b"
+# surface_dim = "#45475a"   # catppuccin overlay1
+
+[keys]
+# Use only Ctrl+Space as the prefix. Ctrl+b is not a Herdr prefix and continues
+# to be delivered to the focused pane as ordinary input.
+prefix = "ctrl+space"
+
+# Tmux: prefix+b = previous window. Preserve Herdr's prefix+p binding too, and
+# add direct Alt+b. Moving previous-tab to prefix+b requires moving the sidebar.
+# previous_tab = ["prefix+p", "prefix+b", "alt+b"]
+previous_tab = ["prefix+b", "alt+h"]
+next_tab = ["prefix+n", "alt+l"]
+move_tab_previous = ["prefix+shift+left", "prefix+shift+h"]
+move_tab_next = ["prefix+shift+right", "prefix+shift+l"]
+switch_tab = ["prefix+1..9", "alt+shift+1..9", "alt+ctrl+1..9"]
+
+# Toggle the sidebar with prefix+s or direct Alt+Shift+z. Herdr normally uses
+# prefix+s for Settings, so Settings remains available on prefix+Shift+s.
+toggle_sidebar = ["prefix+s", "alt+z"]
+settings = "prefix+shift+s"
+
+# Keep Herdr's prefixed pane navigation and add direct Alt+h/j/k/l navigation.
+# These direct shortcuts are not Vim-aware: Herdr consumes them instead of
+# forwarding them to Neovim or another pane application.
+focus_pane_left = ["prefix+h"]
+focus_pane_down = ["prefix+j"]
+focus_pane_up = ["prefix+k"]
+focus_pane_right = ["prefix+l"]
+
+# Focus the last pane across workspaces and tabs with either Alt+o or prefix+o.
+last_pane = ["alt+o", "prefix+o"]
+# Herdr's default prefix+o action, "open notification target", moves to
+# prefix+Shift+o. It focuses the target of a currently visible notification;
+# when no targeted notification is visible, the action does nothing.
+open_notification_target = "prefix+shift+o"
+
+# Keep Herdr's prefix+q detach binding and add prefix+d. Lowercase prefix+d is
+# otherwise unbound; prefix+Shift+d continues to close the current workspace.
+detach = ["prefix+q", "prefix+d"]
+
+# Keep Herdr's prefix+z binding and add the direct tmux-compatible shortcut.
+zoom = ["prefix+z", "alt+shift+z", "alt+ctrl+z"]
+
+# Split right (tmux split-window -h). Keep Herdr's prefix+v default and add the
+# tmux aliases prefix+\ and prefix+|.
+split_vertical = ["prefix+v", "prefix+\\", "prefix+|"]
+
+# Split down (tmux split-window -v). "minus" is prefix+-; the other aliases are
+# prefix+" and prefix+_. Herdr has no equivalent of tmux's full-size -f split,
+# so prefix+| and prefix+_ create ordinary splits.
+split_horizontal = ["prefix+minus", 'prefix+"', "prefix+_"]
+
+# Add prefix-shift-c for new workspace, switch with prefix-shift-[1-9]
+new_workspace = ["prefix+shift+n", "prefix+shift+c"]
+previous_workspace = ["prefix+up", "prefix+shift+k", "alt+k"]
+next_workspace = ["prefix+down", "prefix+shift+j", "alt+j"]
+switch_workspace = ["prefix+shift+1..9", "alt+1..9"]
+
+# Keep the default edit_scrollback binding and add prefix+] for the copy-mode overlay.
+edit_scrollback = ["prefix+e", "prefix+]"]
+
+# Selected Herdr defaults intentionally retained:
+# copy_mode = "prefix+["                 # Not prefix+v; v remains split-right.
+# resize_mode = "prefix+r"               # r enters resize mode.
+# reload_config = "prefix+shift+r"       # Shift+r reloads this file.
+# swap_pane_left = "prefix+shift+h"      # Shift+H/J/K/L continue to swap panes.
+# new_workspace = "prefix+shift+n"       # No extra prefix+Shift+c binding.
+# close_tab = "prefix+shift+x"           # Shift+x closes a tab.
+# close_workspace = "prefix+shift+d"     # Shift+d closes a workspace.
+
+# Replace Herdr's immediate prefix+x close with the confirmation popup below.
+close_pane = ""
+
+[[keys.command]]
+key = "prefix+x"
+type = "popup"
+description = "close pane with confirmation"
+width = 44
+height = 7
+# Popup commands receive HERDR_ACTIVE_PANE_ID for the underlying tiled pane.
+# An empty response or anything other than y/Y closes only the popup.
+command = """
+printf 'Kill pane? (y/N) '
+IFS= read -r answer
+case "$answer" in
+  y|Y) "${HERDR_BIN_PATH:-herdr}" pane close "$HERDR_ACTIVE_PANE_ID" ;;
+esac
+"""
+
+# tmux compat prefix+p to paste from clipboard
+# TODO: how to trigger on blink.sh/iOS
+# [[keys.command]]
+# key = "prefix+p"
+# type = "shell"
+# description = "paste buffer"
+# command = """
+# buf="${XDG_RUNTIME_DIR:-/tmp}/herdr-buffer"
+# [ -s "$buf" ] && "${HERDR_BIN_PATH:-herdr}" pane send-text "$HERDR_ACTIVE_PANE_ID" "$(cat "$buf")"
+# """
+
+[ui]
+# Use zero width for the collapsed sidebar instead of Herdr's compact rail.
+# Combine prefix+z (or Alt+z) with Alt+Shift+z for a true-fullscreen layout.
+# Set this to "compact" to restore Herdr's default collapsed status rail.
+sidebar_collapsed_mode = "hidden"
+sidebar_max_width = 20
+
+# Tmux-style split panes: share divider borders with no gaps or outer frame.
+# The focused pane's border uses Herdr's accent highlight (cyan by default).
+pane_gaps = false
+pane_outer_borders = true
+# Keep Herdr's default: draw borders whenever the tab contains split panes.
+# pane_borders = "auto"
+# Uncomment to change the active-border and other UI accent color:
+# accent = "cyan"
+
+# Match tmux's bottom status-line placement. Herdr's default is "top".
+tab_bar_position = "bottom"
+
+# Right side of the tab bar, approximately replacing tmux's status-right.
+# Herdr displays prefix/resize/copy modes separately in its mode bar.
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "\"${HERDR_BIN_PATH:-herdr}\" workspace list | jq -r '.result.workspaces[] | select(.focused) | \"[\\(.label)]\"'", interval_seconds = 2, timeout_seconds = 2 },
+  { type = "hostname" },
+  { type = "datetime", format = "%a %Y-%m-%d %H:%M" },
+]
+# Herdr's default separator is one space. Uncomment to customize it.
+tab_bar_right_separator = " · "
+
+# Keep Herdr's default outer-terminal title. This commented line documents the
+# default so it is easy to make explicit or experiment with later.
+# window_title = "{hostname}: {workspace}"
+# For a closer approximation of tmux's #T (the focused pane's title), try:
+# window_title = "{terminal_title}"
+
+# Herdr's mouse capture and close confirmation defaults already match tmux:
+# mouse_capture = true
+# confirm_close = true
+
+# Keep mouse selections instead of copying automatically on selection.
+# With a retained selection, Ctrl+C (or a host-forwarded Cmd+C) copies and
+# clears it. Set this back to true for Herdr's default copy-on-select behavior.
+copy_on_select = false
+
+# Create tabs immediately, like tmux's new-window, prompt for a workspace name
+# default prompt for a tab name.
+prompt_new_tab_name = false
+prompt_new_workspace_name = true
+
+# Keep Herdr's default: create workspaces without asking for a name first.
+# prompt_new_workspace_name = false
+
+# Show distinct symbol icons for agent status
+status_indicators = "symbols"
+
+[ui.sound]
+enabled = false
+
+[ui.toast]
+delivery = "herdr"
+
+[advanced]
+# Herdr's default scrollback limit: 10,000,000 bytes per pane terminal.
+# This is byte-based, not a direct equivalent of tmux's 100,000-line limit.
+# Increase this value if you want more retained pane history.
+scrollback_limit_bytes = 10000000
+
+# Tmux-only settings not reproduced above:
+# - Terminfo generation, TERM, RGB, undercurl, extended keys, OSC 52, and pane
+#   passthrough are handled by Herdr's terminal implementation rather than by
+#   tmux-style configuration options.
+# - TPM, extrakto, and tmux-fingers have no direct built-in conversion.
+# - Tmux's conditional Vim forwarding, paste-buffer action, last-client action,
+#   custom copy-mode keys, and custom wheel-command sequences have no exact
+#   Herdr configuration equivalent.

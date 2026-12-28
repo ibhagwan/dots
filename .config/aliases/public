@@ -110,3 +110,4 @@ alias matrix='LC_ALL=C tr -c "[:digit:]" " " < /dev/urandom | dd cbs=$COLUMNS co
 # yadm / dotfiles
 # need to add -C $HOME or `dot ls-files|grep` fails inside a git repo
 alias dot="git -c status.showUntrackedFiles=no --git-dir=${YADM_REPO} -C ${HOME}"
+alias dot-crypt="GIT_DIR=${YADM_REPO} GIT_WORK_TREE=${HOME} git-crypt"

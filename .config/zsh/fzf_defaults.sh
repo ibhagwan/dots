@@ -14,7 +14,7 @@
 # <alt-a>        - Toggle select-all
 # <ctrl-y>       - Copy path to clipboard (requires xclip)
 FZF_OPTS="--no-mouse --layout=reverse --height=50% --multi"
-FZF_BINDS="f3:toggle-preview-wrap,f4:toggle-preview,shift-down:preview-page-down,shift-up:preview-page-up,alt-shift-down:preview-down,alt-shift-up:preview-up,ctrl-u:unix-line-discard,ctrl-f:half-page-down,ctrl-b:half-page-up,alt-a:toggle-all,alt-g:first,alt-G:last,ctrl-y:execute-silent(echo {+} | xclip -selection clipboard)"
+FZF_BINDS="ctrl-\,f3:toggle-preview-wrap,ctrl-/,f4:toggle-preview,shift-down:preview-page-down,shift-up:preview-page-up,alt-shift-down:preview-down,alt-shift-up:preview-up,ctrl-u:unix-line-discard,ctrl-f:half-page-down,ctrl-b:half-page-up,alt-a:toggle-all,alt-g:first,alt-G:last,ctrl-y:execute-silent(echo {+} | xclip -selection clipboard)"
 FZF_PREVIEW_OPTS="hidden:border:nowrap,right:60%"
 export FZF_CTRL_R_OPTS="--no-separator --info=inline"
 export FZF_ALT_C_OPTS="--no-separator --info=inline"
