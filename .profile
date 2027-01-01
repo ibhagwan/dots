@@ -97,6 +97,9 @@ export PATH=$PATH:$GOROOT/bin:$GOPATH/bin
 # rust backtrace by default
 export RUST_BACKTRACE=1
 
+# npm config
+export NPM_CONFIG_USERCONFIG="$HOME/.npm/npmrc"
+
 if command -v sccache > /dev/null 2>&1; then
     export RUSTC_WRAPPER=sccache
     export SCCACHE_DIR="$HOME/.cargo/sccache"

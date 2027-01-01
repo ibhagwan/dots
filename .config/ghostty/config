@@ -59,6 +59,9 @@ keybind = super+c=copy_to_clipboard
 keybind = super+v=paste_from_clipboard
 keybind = super+s=paste_from_selection
 
+# ctrl-m override bypass for kitty CSi-u
+keybind = ctrl+m=text:\r
+
 # unbind herdr binds
 # NOTE: use alt+digit_n when upgrading to ghostty 1.2
 keybind = alt+1=unbind
